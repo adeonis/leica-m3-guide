@@ -270,7 +270,7 @@ footer .brand{color:var(--ink);font-size:15px}
     <div class="section-head">
       <p class="eyebrow">Interactive trainer</p>
       <h2>See what each dial does</h2>
-      <p>Pick the light, pick the film, then balance aperture and shutter until the meter is centered. Keep the lock on and move one dial — watch the other follow. That is the single most important habit in photography.</p>
+      <p>Pick the light and the film, then choose your aperture for the look you want and leave it there. Now sweep the shutter slider and watch the meter — feel the exposure slide from too dark, through perfect, to too bright. Flip on auto-balance if you'd rather watch the two dials trade automatically.</p>
     </div>
 
     <div class="viewfinder" role="group" aria-label="Exposure trainer">
@@ -352,8 +352,8 @@ footer .brand{color:var(--ink);font-size:15px}
             <div class="segs" id="filmRow"></div>
           </div>
 
-          <label class="lockrow"><input type="checkbox" id="lock" checked /><span class="switch"></span> Keep exposure locked</label>
-          <p class="hinttext">With this on, moving one dial moves the other to keep the meter centered.</p>
+          <label class="lockrow"><input type="checkbox" id="lock" /><span class="switch"></span> Auto-balance the other dial <span style="color:var(--view-muted);font-size:12px">(optional)</span></label>
+          <p class="hinttext">Off: you set each dial yourself and read the meter. On: move one dial and the other follows to hold the exposure.</p>
 
           <div class="ctl">
             <div class="ctl-label"><span class="l">Aperture</span><span class="v" id="vAp">f/5.6</span></div>
@@ -405,7 +405,7 @@ footer .brand{color:var(--ink);font-size:15px}
         </tbody>
       </table>
     </div>
-    <p class="note">The rule: at f/16 in full sun, the shutter is about 1 over the film's ISO. Everything else is just trading stops from there — exactly what the trainer's lock shows.</p>
+    <p class="note">The rule: at f/16 in full sun, the shutter is about 1 over the film's ISO. Everything else is just trading stops from there — exactly what you feel sweeping the shutter in the trainer.</p>
 
     <div style="height:48px"></div>
 
@@ -451,7 +451,7 @@ var shutters=[
 ];
 var isos=[50,100,200,400,800,1600];
 var scenes=[{n:"Bright sun",ev:15},{n:"Cloudy",ev:13},{n:"Open shade",ev:12},{n:"Indoors",ev:8},{n:"Dim / dusk",ev:6},{n:"Candlelight",ev:4}];
-var apIdx=5, shIdx=7, isoIdx=3, sIdx=1, lock=true;
+var apIdx=5, shIdx=7, isoIdx=3, sIdx=1, lock=false;
 var SHARP=1/22;
 
 function clamp(v,a,b){return Math.max(a,Math.min(b,v));}
