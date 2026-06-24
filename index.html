@@ -1,0 +1,554 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Reading Light · A Leica M3 Field Guide</title>
+<meta name="description" content="An interactive guide to mastering aperture, shutter speed and film for the Leica M3 with the Voigtländer Nokton 50mm f/1.2." />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='13' fill='%23E20613'/%3E%3C/svg%3E" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<style>
+:root{
+  --red:#e20613;
+  --ink:#0e0e0f;
+  --ink-soft:#3a3a3c;
+  --muted:#76767a;
+  --line:#e7e6e3;
+  --paper:#ffffff;
+  --bone:#f6f5f2;
+  --view:#111113;
+  --view-soft:#1b1b1e;
+  --view-line:#2b2b2f;
+  --view-text:#e9e8e5;
+  --view-muted:#8a8a90;
+  --ok:#3ea76a;
+  --warn:#d99425;
+  --bad:#e2503e;
+  --r-sm:8px;
+  --r-md:14px;
+  --r-lg:22px;
+  --maxw:1080px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{
+  font-family:'Inter',system-ui,sans-serif;
+  color:var(--ink);
+  background:var(--paper);
+  line-height:1.65;
+  font-size:17px;
+  -webkit-font-smoothing:antialiased;
+}
+.mono{font-family:'DM Mono',ui-monospace,monospace;font-feature-settings:"tnum"}
+.wrap{max-width:var(--maxw);margin:0 auto;padding:0 24px}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+a{color:inherit}
+h1,h2,h3{font-weight:600;letter-spacing:-0.02em;line-height:1.1}
+.eyebrow{
+  font-family:'DM Mono',monospace;font-size:12px;letter-spacing:0.22em;
+  text-transform:uppercase;color:var(--muted);display:flex;align-items:center;gap:10px;
+}
+.eyebrow::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--red);display:inline-block;flex:none}
+
+/* header */
+header.nav{
+  position:sticky;top:0;z-index:40;background:rgba(255,255,255,0.82);
+  backdrop-filter:saturate(180%) blur(14px);border-bottom:1px solid var(--line);
+}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:60px}
+.brand{display:flex;align-items:center;gap:11px;font-weight:600;letter-spacing:-0.01em;font-size:16px}
+.dot{width:14px;height:14px;border-radius:50%;background:var(--red);flex:none}
+.nav nav{display:flex;gap:28px;font-size:14px;color:var(--ink-soft)}
+.nav nav a{text-decoration:none;transition:color .15s}
+.nav nav a:hover{color:var(--red)}
+@media(max-width:680px){.nav nav{display:none}}
+
+/* hero */
+.hero{padding:92px 0 64px;border-bottom:1px solid var(--line)}
+.hero-grid{display:grid;grid-template-columns:1.15fr 0.85fr;gap:48px;align-items:center}
+.hero h1{font-size:clamp(38px,6vw,68px);margin:22px 0 24px;letter-spacing:-0.035em}
+.hero h1 em{font-style:normal;color:var(--red)}
+.hero p.lede{font-size:19px;color:var(--ink-soft);max-width:30em}
+.hero .meta{margin-top:30px;display:flex;flex-wrap:wrap;gap:10px}
+.chip{font-family:'DM Mono',monospace;font-size:12.5px;border:1px solid var(--line);
+  border-radius:100px;padding:7px 14px;color:var(--ink-soft);background:var(--bone)}
+.iris-hero{aspect-ratio:1;width:100%;max-width:360px;margin-left:auto}
+@media(max-width:860px){
+  .hero-grid{grid-template-columns:1fr;gap:32px}
+  .iris-hero{max-width:260px;margin:0 auto;order:-1}
+  .hero{padding:56px 0 48px}
+}
+
+/* sections */
+section{padding:76px 0}
+.section-head{max-width:42em;margin-bottom:44px}
+.section-head h2{font-size:clamp(28px,4vw,40px);margin:16px 0 14px}
+.section-head p{color:var(--ink-soft);font-size:18px}
+
+/* pillars */
+.pillars{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+@media(max-width:760px){.pillars{grid-template-columns:1fr}}
+.pillar{border:1px solid var(--line);border-radius:var(--r-md);padding:28px;background:var(--paper);
+  transition:border-color .2s,transform .2s}
+.pillar:hover{border-color:var(--ink);transform:translateY(-3px)}
+.pillar .pn{font-family:'DM Mono',monospace;font-size:13px;color:var(--red);letter-spacing:0.15em}
+.pillar h3{font-size:22px;margin:14px 0 10px}
+.pillar p{color:var(--ink-soft);font-size:15.5px}
+.pillar .tag{margin-top:18px;font-family:'DM Mono',monospace;font-size:12.5px;color:var(--muted)}
+
+/* viewfinder simulator */
+.sim-section{background:var(--bone);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.viewfinder{
+  background:var(--view);color:var(--view-text);border-radius:var(--r-lg);overflow:hidden;
+  border:1px solid #000;box-shadow:0 30px 70px -30px rgba(0,0,0,0.5);
+}
+.vf-top{display:flex;align-items:center;justify-content:space-between;padding:16px 22px;
+  border-bottom:1px solid var(--view-line);font-family:'DM Mono',monospace;font-size:12px;
+  letter-spacing:0.14em;text-transform:uppercase;color:var(--view-muted)}
+.vf-top .rec{display:flex;align-items:center;gap:8px;color:var(--view-text)}
+.vf-top .rec::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--red)}
+.vf-body{display:grid;grid-template-columns:1.3fr 1fr;gap:0}
+@media(max-width:840px){.vf-body{grid-template-columns:1fr}}
+.stage-wrap{position:relative;background:#000}
+.stage{transition:filter .25s ease;line-height:0}
+.stage svg{display:block;width:100%;height:auto}
+.frame-cap{position:absolute;left:0;right:0;bottom:0;padding:14px 18px;
+  background:linear-gradient(to top,rgba(0,0,0,0.72),transparent);
+  font-family:'DM Mono',monospace;font-size:12.5px;color:#dcdcd8;letter-spacing:0.02em}
+.controls{padding:26px 26px 30px;border-left:1px solid var(--view-line)}
+@media(max-width:840px){.controls{border-left:none;border-top:1px solid var(--view-line)}}
+
+.readout{display:flex;align-items:flex-end;gap:18px;margin-bottom:6px}
+.readout .iris-mini{width:76px;height:76px;flex:none}
+.readout .nums{font-family:'DM Mono',monospace}
+.readout .nums .big{font-size:30px;font-weight:500;letter-spacing:-0.01em;line-height:1.1;color:#fff}
+.readout .nums .sub{font-size:13px;color:var(--view-muted);margin-top:4px;letter-spacing:0.04em}
+
+.meter{margin:22px 0 4px}
+.meter-track{position:relative;height:8px;border-radius:100px;background:var(--view-soft)}
+.meter-mid{position:absolute;left:50%;top:-5px;width:2px;height:18px;background:#4a4a50;transform:translateX(-1px)}
+.meter-needle{position:absolute;top:-6px;left:50%;width:20px;height:20px;border-radius:50%;
+  background:var(--ok);transform:translateX(-10px);transition:left .25s,background .25s;
+  box-shadow:0 0 0 4px rgba(0,0,0,0.35)}
+.meter-scale{display:flex;justify-content:space-between;font-family:'DM Mono',monospace;
+  font-size:10.5px;color:var(--view-muted);margin-top:9px;letter-spacing:0.05em}
+.status{font-size:13.5px;margin:14px 0 22px;padding:10px 14px;border-radius:var(--r-sm);
+  border:1px solid var(--view-line);background:var(--view-soft);transition:.2s}
+
+.ctl{margin:22px 0}
+.ctl-label{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:12px}
+.ctl-label .l{font-size:13px;letter-spacing:0.04em;color:var(--view-muted);text-transform:uppercase;
+  font-family:'DM Mono',monospace}
+.ctl-label .v{font-family:'DM Mono',monospace;font-size:18px;color:#fff;font-weight:500}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:34px;background:transparent;cursor:pointer}
+input[type=range]::-webkit-slider-runnable-track{height:3px;border-radius:3px;background:#3a3a40}
+input[type=range]::-moz-range-track{height:3px;border-radius:3px;background:#3a3a40}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;width:22px;height:22px;margin-top:-9.5px;
+  border-radius:50%;background:#fff;border:1px solid #000;box-shadow:0 2px 6px rgba(0,0,0,0.5);transition:transform .1s}
+input[type=range]::-moz-range-thumb{width:22px;height:22px;border:1px solid #000;border-radius:50%;background:#fff}
+input[type=range]:active::-webkit-slider-thumb{transform:scale(1.12)}
+input[type=range]:focus-visible{outline:2px solid var(--red);outline-offset:6px;border-radius:4px}
+.scale{display:flex;justify-content:space-between;font-family:'DM Mono',monospace;font-size:10px;
+  color:#5d5d63;margin-top:2px;padding:0 2px}
+.scale span{flex:1;text-align:center}
+.scale span.on{color:#fff}
+
+.segs{display:flex;flex-wrap:wrap;gap:7px}
+.seg{font-family:'DM Mono',monospace;font-size:12.5px;padding:7px 12px;border-radius:100px;cursor:pointer;
+  border:1px solid var(--view-line);background:transparent;color:var(--view-muted);transition:.15s}
+.seg:hover{border-color:#55555c;color:#cfcfcc}
+.seg.active{background:#fff;color:#111;border-color:#fff}
+
+.lockrow{display:flex;align-items:center;gap:11px;margin:24px 0 6px;font-size:14px;color:#cfcfcc;cursor:pointer;user-select:none}
+.switch{position:relative;width:42px;height:24px;border-radius:100px;background:#3a3a40;transition:.2s;flex:none}
+.switch::after{content:"";position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:50%;background:#fff;transition:.2s}
+input#lock{display:none}
+input#lock:checked + .switch{background:var(--red)}
+input#lock:checked + .switch::after{transform:translateX(18px)}
+.hinttext{font-size:12.5px;color:var(--view-muted);margin-top:4px}
+
+/* reciprocity */
+.recip{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}
+@media(max-width:760px){.recip{grid-template-columns:1fr;gap:28px}}
+.recip ul{list-style:none;display:flex;flex-direction:column;gap:18px}
+.recip li{display:flex;gap:16px;align-items:flex-start}
+.recip li .k{font-family:'DM Mono',monospace;color:var(--red);font-size:14px;margin-top:2px;flex:none;width:34px}
+.recip li p{color:var(--ink-soft);font-size:16px}
+.recip li strong{color:var(--ink);font-weight:600}
+
+/* table card */
+.refcard{border:1px solid var(--line);border-radius:var(--r-md);overflow:hidden}
+.refcard table{width:100%;border-collapse:collapse;font-size:15px}
+.refcard th,.refcard td{padding:14px 18px;text-align:left;border-bottom:1px solid var(--line)}
+.refcard th{font-family:'DM Mono',monospace;font-size:11.5px;letter-spacing:0.12em;text-transform:uppercase;
+  color:var(--muted);font-weight:500;background:var(--bone)}
+.refcard td.mono{font-size:15px}
+.refcard tr:last-child td{border-bottom:none}
+.refcard td .stop{color:var(--red)}
+.note{margin-top:18px;font-size:14px;color:var(--muted);display:flex;gap:10px;align-items:flex-start}
+.note::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--red);margin-top:7px;flex:none}
+
+/* gear tips */
+.tips{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
+@media(max-width:760px){.tips{grid-template-columns:1fr}}
+.tip{border-left:3px solid var(--red);padding:6px 0 6px 22px}
+.tip h3{font-size:18px;margin-bottom:8px}
+.tip p{color:var(--ink-soft);font-size:15.5px}
+
+/* footer */
+footer{border-top:1px solid var(--line);padding:48px 0 60px;color:var(--muted);font-size:14px}
+footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:18px;align-items:center}
+footer .brand{color:var(--ink);font-size:15px}
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap">
+    <div class="brand"><span class="dot" aria-hidden="true"></span> M3 · Reading Light</div>
+    <nav>
+      <a href="#basics">The three controls</a>
+      <a href="#trainer">Trainer</a>
+      <a href="#balance">Balance</a>
+      <a href="#field">In the field</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <p class="eyebrow">Leica M3 · Nokton 50mm f/1.2</p>
+      <h1>Light is the only thing a camera <em>records.</em></h1>
+      <p class="lede">Three controls decide how that light lands on film: how wide the lens opens, how long the shutter stays open, and how sensitive the film is. Learn how they trade against one another and the whole camera opens up.</p>
+      <div class="meta">
+        <span class="chip">Double-stroke body</span>
+        <span class="chip">50mm f/1.2 Nokton</span>
+        <span class="chip">KEKS meter</span>
+      </div>
+    </div>
+    <svg class="iris-hero" id="irisHero" viewBox="0 0 200 200" aria-hidden="true"></svg>
+  </div>
+</section>
+
+<section id="basics">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">The exposure triangle</p>
+      <h2>Three dials, one exposure</h2>
+      <p>Each control does two jobs at once — it changes the brightness of the photo and it changes how the photo looks. That double duty is the whole game.</p>
+    </div>
+    <div class="pillars">
+      <div class="pillar">
+        <span class="pn">01 — APERTURE</span>
+        <h3>How wide the lens opens</h3>
+        <p>Measured in f-stops. f/1.2 is wide open: lots of light and a dreamy, blurred background. f/22 is a pinhole: less light, but everything sharp front to back.</p>
+        <p class="tag">controls light + depth of field</p>
+      </div>
+      <div class="pillar">
+        <span class="pn">02 — SHUTTER</span>
+        <h3>How long it stays open</h3>
+        <p>Measured in seconds. Slow (1s) drinks in light but blurs anything that moves. Fast (1/1000) freezes the moment but needs bright light to work.</p>
+        <p class="tag">controls light + motion</p>
+      </div>
+      <div class="pillar">
+        <span class="pn">03 — FILM / ISO</span>
+        <h3>How sensitive the film is</h3>
+        <p>Set once, when the roll goes in. ISO 400 is the flexible all-rounder. Higher numbers see in dimmer light but show more grain. On film, this is a constraint, not a per-shot dial.</p>
+        <p class="tag">controls light + grain</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="trainer" class="sim-section">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">Interactive trainer</p>
+      <h2>See what each dial does</h2>
+      <p>Pick the light, pick the film, then balance aperture and shutter until the meter is centered. Keep the lock on and move one dial — watch the other follow. That is the single most important habit in photography.</p>
+    </div>
+
+    <div class="viewfinder" role="group" aria-label="Exposure trainer">
+      <div class="vf-top">
+        <span class="rec">M3 viewfinder</span>
+        <span id="evReadout">EV 13</span>
+      </div>
+      <div class="vf-body">
+        <div class="stage-wrap">
+          <div class="stage" id="stage">
+            <svg viewBox="0 0 720 540" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Simulated photograph that responds to the settings">
+              <defs>
+                <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0" stop-color="#2b3a55"/>
+                  <stop offset="0.55" stop-color="#6b5168"/>
+                  <stop offset="1" stop-color="#c98a63"/>
+                </linearGradient>
+                <filter id="mb" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur id="mbg" stdDeviation="0 0"/></filter>
+                <filter id="grainf"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" stitchTiles="stitch"/><feColorMatrix type="saturate" values="0"/></filter>
+              </defs>
+              <rect width="720" height="540" fill="url(#sky)"/>
+              <g id="bg">
+                <rect x="0" y="250" width="120" height="290" fill="#26222e"/>
+                <rect x="120" y="200" width="95" height="340" fill="#2e2733"/>
+                <rect x="215" y="285" width="110" height="255" fill="#221f29"/>
+                <rect x="430" y="230" width="105" height="310" fill="#2b2430"/>
+                <rect x="535" y="180" width="90" height="360" fill="#322a37"/>
+                <rect x="625" y="265" width="95" height="275" fill="#241f2b"/>
+                <g id="bokeh" opacity="0">
+                  <circle cx="150" cy="150" r="20" fill="#ffd98a" opacity="0.85"/>
+                  <circle cx="250" cy="120" r="15" fill="#ffe6b0" opacity="0.8"/>
+                  <circle cx="360" cy="170" r="24" fill="#ffcf7a" opacity="0.7"/>
+                  <circle cx="470" cy="110" r="14" fill="#fff0c8" opacity="0.85"/>
+                  <circle cx="560" cy="160" r="22" fill="#ffd98a" opacity="0.75"/>
+                  <circle cx="650" cy="120" r="17" fill="#ffe6b0" opacity="0.8"/>
+                  <circle cx="320" cy="95" r="12" fill="#fff3d6" opacity="0.8"/>
+                  <circle cx="600" cy="230" r="26" fill="#ffcf7a" opacity="0.6"/>
+                </g>
+              </g>
+              <g id="mover" filter="url(#mb)">
+                <rect x="40" y="430" width="150" height="7" rx="3" fill="#ffe1a0" opacity="0.9"/>
+                <rect x="40" y="446" width="120" height="5" rx="2" fill="#ff6b5a" opacity="0.8"/>
+              </g>
+              <g id="subject">
+                <ellipse cx="470" cy="538" rx="120" ry="26" fill="#0c0a10" opacity="0.55"/>
+                <path d="M470 250 c-34 0 -52 26 -52 64 c0 26 12 44 12 70 c-22 14 -34 44 -38 96 c-2 24 -2 60 -2 60 l160 0 c0 0 0 -36 -2 -60 c-4 -52 -16 -82 -38 -96 c0 -26 12 -44 12 -70 c0 -38 -18 -64 -52 -64 z" fill="#14111a"/>
+                <circle cx="470" cy="232" r="40" fill="#16121d"/>
+              </g>
+              <rect id="grain" width="720" height="540" fill="#fff" opacity="0" filter="url(#grainf)" style="mix-blend-mode:overlay"/>
+            </svg>
+          </div>
+          <div class="frame-cap mono" id="frameCap">creamy background · frozen motion · fine grain</div>
+        </div>
+
+        <div class="controls">
+          <div class="readout">
+            <svg class="iris-mini" id="irisMini" viewBox="0 0 100 100" aria-hidden="true"></svg>
+            <div class="nums">
+              <div class="big"><span id="rAp">f/5.6</span> · <span id="rSh">1/250</span></div>
+              <div class="sub" id="rIso">ISO 400 film</div>
+            </div>
+          </div>
+
+          <div class="meter" aria-hidden="true">
+            <div class="meter-track">
+              <div class="meter-mid"></div>
+              <div class="meter-needle" id="needle"></div>
+            </div>
+            <div class="meter-scale"><span>−3 dark</span><span>meter 0</span><span>bright +3</span></div>
+          </div>
+          <div class="status" id="status">Well exposed.</div>
+
+          <div style="margin-bottom:6px">
+            <div style="font-family:'DM Mono',monospace;font-size:11px;letter-spacing:0.12em;text-transform:uppercase;color:var(--view-muted);margin-bottom:10px">The light</div>
+            <div class="segs" id="lightRow"></div>
+          </div>
+          <div style="margin:18px 0 6px">
+            <div style="font-family:'DM Mono',monospace;font-size:11px;letter-spacing:0.12em;text-transform:uppercase;color:var(--view-muted);margin-bottom:10px">The film (set once)</div>
+            <div class="segs" id="filmRow"></div>
+          </div>
+
+          <label class="lockrow"><input type="checkbox" id="lock" checked /><span class="switch"></span> Keep exposure locked</label>
+          <p class="hinttext">With this on, moving one dial moves the other to keep the meter centered.</p>
+
+          <div class="ctl">
+            <div class="ctl-label"><span class="l">Aperture</span><span class="v" id="vAp">f/5.6</span></div>
+            <input type="range" id="ap" min="0" max="9" step="1" value="5" aria-label="Aperture" />
+            <div class="scale" id="apScale"></div>
+          </div>
+          <div class="ctl">
+            <div class="ctl-label"><span class="l">Shutter</span><span class="v" id="vSh">1/250</span></div>
+            <input type="range" id="sh" min="0" max="9" step="1" value="7" aria-label="Shutter speed" />
+            <div class="scale" id="shScale"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="balance">
+  <div class="wrap recip">
+    <div>
+      <p class="eyebrow">Reciprocity</p>
+      <h2 style="font-size:clamp(28px,4vw,40px);margin:16px 0 18px">Give one, take one</h2>
+      <p style="color:var(--ink-soft);font-size:18px">Because every full step doubles or halves the light, the controls trade evenly. Open the aperture one stop and you can speed the shutter one stop — identical brightness, completely different photo. There is never one right answer, only the trade you want.</p>
+    </div>
+    <ul>
+      <li><span class="k mono">f/</span><p><strong>Want blur?</strong> Open the aperture for a soft background — then go one notch faster on the shutter to keep it balanced.</p></li>
+      <li><span class="k mono">⏱</span><p><strong>Freezing motion?</strong> Speed up the shutter — then open the aperture one stop to put the light back.</p></li>
+      <li><span class="k mono">ISO</span><p><strong>Room too dark?</strong> You can't change the loaded film, so open up and slow down — until shake or blur sets the limit. Then it's time for faster film.</p></li>
+    </ul>
+  </div>
+</section>
+
+<section id="field" class="sim-section">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">Field reference</p>
+      <h2>Sunny 16, in her dial</h2>
+      <p>A starting point that works without any meter. Load ISO 400, then read the light and set these. Use it to sanity-check what the KEKS tells you.</p>
+    </div>
+
+    <div class="refcard">
+      <table>
+        <thead><tr><th>The light</th><th>Aperture</th><th>Shutter · ISO 400</th></tr></thead>
+        <tbody>
+          <tr><td>Bright sun, hard shadows</td><td class="mono">f/16</td><td class="mono">1/500</td></tr>
+          <tr><td>Hazy sun, soft shadows</td><td class="mono">f/11</td><td class="mono">1/500</td></tr>
+          <tr><td>Overcast, bright</td><td class="mono">f/8</td><td class="mono">1/500</td></tr>
+          <tr><td>Open shade / heavy cloud</td><td class="mono">f/5.6</td><td class="mono">1/500</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note">The rule: at f/16 in full sun, the shutter is about 1 over the film's ISO. Everything else is just trading stops from there — exactly what the trainer's lock shows.</p>
+
+    <div style="height:48px"></div>
+
+    <div class="section-head" style="margin-bottom:32px">
+      <h2 style="font-size:clamp(24px,3.5vw,32px)">Three things about this kit</h2>
+    </div>
+    <div class="tips">
+      <div class="tip">
+        <h3>Start at f/2.8–f/4, not wide open</h3>
+        <p>At f/1.2 only an inch is sharp — thrilling, but brutal to focus by hand. Build confidence in the forgiving middle, then open up once the rangefinder patch feels natural.</p>
+      </div>
+      <div class="tip">
+        <h3>Don't focus closer than ~0.7m</h3>
+        <p>The Nokton can focus nearer, but the M3's rangefinder only stays accurate to about 0.7m. Inside that, focus is a guess. Keep a little distance and the patch stays honest.</p>
+      </div>
+      <div class="tip">
+        <h3>1/25 is the handholding floor</h3>
+        <p>With a 50mm, slower than about 1/25 (on the M3's old dial) and your own movement softens the shot. Below that, brace against a wall or rest it down.</p>
+      </div>
+      <div class="tip">
+        <h3>Meter, then transfer</h3>
+        <p>Point the camera, turn until the KEKS reads zero, copy those two numbers to the lens and shutter dial, focus, shoot. The meter measures; this guide explains why its answer makes sense.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="brand"><span class="dot" aria-hidden="true" style="display:inline-block;vertical-align:middle;margin-right:8px"></span>Reading Light — a field guide for the M3</div>
+    <div>Made with love. Now go shoot a roll.</div>
+  </div>
+</footer>
+
+<script>
+var apertures=[1.2,1.4,2,2.8,4,5.6,8,11,16,22];
+var apLabels=["1.2","1.4","2","2.8","4","5.6","8","11","16","22"];
+var shutters=[
+  {s:1,l:"1s"},{s:0.5,l:"1/2"},{s:0.2,l:"1/5"},{s:0.1,l:"1/10"},{s:0.04,l:"1/25"},
+  {s:0.02,l:"1/50"},{s:0.01,l:"1/100"},{s:0.004,l:"1/250"},{s:0.002,l:"1/500"},{s:0.001,l:"1/1000"}
+];
+var isos=[50,100,200,400,800,1600];
+var scenes=[{n:"Bright sun",ev:15},{n:"Cloudy",ev:13},{n:"Open shade",ev:12},{n:"Indoors",ev:8},{n:"Dim / dusk",ev:6},{n:"Candlelight",ev:4}];
+var apIdx=5, shIdx=7, isoIdx=3, sIdx=1, lock=true;
+var SHARP=1/22;
+
+function clamp(v,a,b){return Math.max(a,Math.min(b,v));}
+function reqEV(){return scenes[sIdx].ev+Math.log2(isos[isoIdx]/100);}
+function setEV(N,t){return Math.log2(N*N/t);}
+
+function buildIris(svg,r01,size,light){
+  var cx=size/2, cy=size/2, R=size*0.46, n=12;
+  var open=0.1+0.82*r01, rr=R*open, off=-Math.PI/2;
+  var outer="M"+(cx-R)+","+cy+" a"+R+","+R+" 0 1,0 "+(2*R)+",0 a"+R+","+R+" 0 1,0 "+(-2*R)+",0 Z";
+  var poly="M";
+  for(var i=0;i<n;i++){var a=off+i/n*Math.PI*2;poly+=(i?" L":"")+(cx+rr*Math.cos(a)).toFixed(2)+","+(cy+rr*Math.sin(a)).toFixed(2);}
+  poly+=" Z";
+  var blades="";
+  for(var j=0;j<n;j++){var a2=off+(j+0.5)/n*Math.PI*2;
+    blades+='<line x1="'+(cx+rr*Math.cos(a2)).toFixed(1)+'" y1="'+(cy+rr*Math.sin(a2)).toFixed(1)+'" x2="'+(cx+R*Math.cos(a2)).toFixed(1)+'" y2="'+(cy+R*Math.sin(a2)).toFixed(1)+'" stroke="'+(light?"#cfcfcf":"#d9d8d5")+'" stroke-width="0.6" opacity="0.5"/>';}
+  var ringFill=light?"#1a1a1c":"#dcdbd7";
+  var center=light?"#e20613":"#e20613";
+  svg.innerHTML='<circle cx="'+cx+'" cy="'+cy+'" r="'+rr+'" fill="'+center+'" opacity="0.16"/>'
+    +'<path d="'+outer+" "+poly+'" fill-rule="evenodd" fill="'+ringFill+'"/>'
+    +blades
+    +'<circle cx="'+cx+'" cy="'+cy+'" r="'+R+'" fill="none" stroke="'+(light?"#000":"#bbb")+'" stroke-width="1" opacity="0.4"/>';
+}
+
+function buildSegs(row,arr,getActive,onPick){
+  var el=document.getElementById(row);el.innerHTML='';
+  arr.forEach(function(label,i){
+    var b=document.createElement('button');b.type='button';
+    b.className='seg'+(getActive()===i?' active':'');b.textContent=label;
+    b.onclick=function(){onPick(i);[].forEach.call(el.children,function(c,j){c.className='seg'+(j===i?' active':'');});};
+    el.appendChild(b);
+  });
+}
+
+function buildScale(id,labels,idxFn){
+  var el=document.getElementById(id);el.innerHTML='';
+  labels.forEach(function(t,i){var s=document.createElement('span');s.textContent=t;s.dataset.i=i;el.appendChild(s);});
+  markScale(id,idxFn());
+}
+function markScale(id,active){
+  var el=document.getElementById(id);
+  [].forEach.call(el.children,function(c,i){c.className=(i===active?'on':'');});
+}
+
+function rebalanceShutter(){var N=apertures[apIdx],r=reqEV(),best=0,bd=1e9;for(var i=0;i<shutters.length;i++){var d=Math.abs(setEV(N,shutters[i].s)-r);if(d<bd){bd=d;best=i;}}shIdx=best;document.getElementById('sh').value=best;}
+function rebalanceAperture(){var t=shutters[shIdx].s,r=reqEV(),best=0,bd=1e9;for(var i=0;i<apertures.length;i++){var d=Math.abs(setEV(apertures[i],t)-r);if(d<bd){bd=d;best=i;}}apIdx=best;document.getElementById('ap').value=best;}
+
+function descDoF(N){if(N<=2)return"background melts away";if(N<=4)return"soft background";if(N<=8)return"gentle separation";return"sharp throughout";}
+function descMotion(t){if(t>=0.04)return"motion will streak";if(t<=0.004)return"freezes motion";return"fine for slow movement";}
+function descGrain(iso){if(iso<=100)return"ultra-fine grain";if(iso<=400)return"fine grain";if(iso<=800)return"visible grain";return"heavy grain";}
+
+function render(){
+  var N=apertures[apIdx],t=shutters[shIdx].s,iso=isos[isoIdx];
+  var e=setEV(N,t)-reqEV();
+  var apTxt="f/"+apLabels[apIdx], shTxt=shutters[shIdx].l;
+  document.getElementById('vAp').textContent=apTxt;
+  document.getElementById('vSh').textContent=shTxt;
+  document.getElementById('rAp').textContent=apTxt;
+  document.getElementById('rSh').textContent=shTxt;
+  document.getElementById('rIso').textContent="ISO "+iso+" film";
+  document.getElementById('evReadout').textContent="EV "+Math.round(setEV(N,t));
+  markScale('apScale',apIdx);markScale('shScale',shIdx);
+
+  var b=clamp(Math.pow(2,-e),0.32,2.3);
+  document.getElementById('stage').style.filter='brightness('+b.toFixed(3)+')';
+  document.getElementById('bg').style.filter='blur('+Math.max(0,15*(1/N-SHARP)).toFixed(2)+'px)';
+  document.getElementById('bokeh').style.opacity=clamp((1/N-SHARP)/(1/1.2-SHARP),0,1).toFixed(2);
+  document.getElementById('mbg').setAttribute('stdDeviation',clamp(t*1700,0,40).toFixed(1)+' 0');
+  document.getElementById('grain').setAttribute('opacity',clamp((iso-100)/1600*0.5,0,0.5).toFixed(2));
+
+  var r01=clamp((1/N-SHARP)/(1/1.2-SHARP),0,1);
+  buildIris(document.getElementById('irisMini'),r01,100,true);
+
+  var disp=clamp(-e,-3,3);
+  document.getElementById('needle').style.left=((disp+3)/6*100)+'%';
+
+  var a=Math.abs(e),col,word;
+  if(a<=0.34){col='var(--ok)';word='Spot on — the meter is centered. Take the shot.';}
+  else{var n=a.toFixed(1),dir=e>0?'underexposed — too dark':'overexposed — too bright';word=n+' stops '+dir+'.';col=a<=1?'var(--warn)':'var(--bad)';}
+  document.getElementById('needle').style.background=col;
+  var st=document.getElementById('status');st.textContent=word;st.style.borderColor=col;st.style.color=col;
+
+  document.getElementById('frameCap').textContent=descDoF(N)+" · "+descMotion(t)+" · "+descGrain(iso);
+}
+
+buildSegs('lightRow',scenes.map(function(s){return s.n;}),function(){return sIdx;},function(i){sIdx=i;if(lock)rebalanceShutter();render();});
+buildSegs('filmRow',isos.map(function(v){return"ISO "+v;}),function(){return isoIdx;},function(i){isoIdx=i;if(lock)rebalanceShutter();render();});
+buildScale('apScale',apLabels,function(){return apIdx;});
+buildScale('shScale',shutters.map(function(s){return s.l;}),function(){return shIdx;});
+
+document.getElementById('ap').addEventListener('input',function(ev){apIdx=+ev.target.value;if(lock)rebalanceShutter();render();});
+document.getElementById('sh').addEventListener('input',function(ev){shIdx=+ev.target.value;if(lock)rebalanceAperture();render();});
+document.getElementById('lock').addEventListener('change',function(ev){lock=ev.target.checked;if(lock)rebalanceShutter();render();});
+
+buildIris(document.getElementById('irisHero'),0.62,200,false);
+rebalanceShutter();
+render();
+</script>
+</body>
+</html>
